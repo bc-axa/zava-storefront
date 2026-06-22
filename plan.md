@@ -17,10 +17,10 @@ percentage discount applied.
 - Tests cover happy-path (WELCOME10), VIP25 threshold boundary, FREESHIP, and unknown code.
 
 ## Tasks
-- [ ] Extend `applyDiscount` in `lib/cart.ts` to return `{ cents: number; valid: boolean }` instead of a bare number [in-scope]
-- [ ] Update `totalize` in `lib/cart.ts` to use the new `applyDiscount` return shape [in-scope]
-- [ ] Create `app/api/cart/apply-promo/route.ts` — POST handler with Zod validation [in-scope]
-- [ ] Update `tests/cart.test.ts` — fix existing totalize call if signature changed + add applyDiscount and endpoint tests [in-scope]
+- [x] Extend `applyDiscount` in `lib/cart.ts` to return `{ cents: number; valid: boolean }` instead of a bare number [in-scope]
+- [x] Update `totalize` in `lib/cart.ts` to use the new `applyDiscount` return shape [in-scope]
+- [x] Create `app/api/cart/apply-promo/route.ts` — POST handler with Zod validation [in-scope]
+- [x] Update `tests/cart.test.ts` — fix existing totalize call if signature changed + add applyDiscount and endpoint tests [in-scope]
 
 ## Scope notes (for PR description)
 - Persisting promo codes in a database table with expiry / redemption limits requires a
