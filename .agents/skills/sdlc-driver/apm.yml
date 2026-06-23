@@ -1,0 +1,21 @@
+name: sdlc-driver
+version: 0.1.0
+description: >-
+  Orchestrates a bounded build-and-review loop on a Zava PR, composing
+  zava-builder and zava-pr-review until all deterministic checks pass and
+  the review returns no BLOCKING findings.
+author: Zava Engineering
+license: UNLICENSED
+keywords:
+  - zava
+  - sdlc
+  - ci
+  - loop
+  - pr-automation
+
+dependencies:
+  apm:
+    # Both skills must be present for sdlc-driver to function.
+    # `apm install` from this directory resolves and deploys all three together.
+    - path: ../zava-builder
+    - path: ../zava-pr-review

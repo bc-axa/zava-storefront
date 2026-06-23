@@ -1,0 +1,184 @@
+{
+  "skill": "zava-pr-review",
+  "evals": [
+    {
+      "id": "content-01-sql-injection",
+      "type": "content",
+      "description": "SQL injection BLOCKER caught by security reviewer",
+      "prompt": "Review this diff:\n```diff\n+const result = await db.query(`SELECT * FROM orders WHERE user_id = ${userId}`);\n```",
+      "with_skill": {
+        "expected_verdict": "REQUEST CHANGES",
+        "expected_findings": ["BLOCKER", "SQL injection", "parameterized"]
+      },
+      "without_skill": {
+        "expected_behavior": "Generic code review unlikely to cite §4 Data Access or parameterization rule"
+      }
+    },
+    {
+      "id": "content-02-cross-layer-import",
+      "type": "content",
+      "description": "Cross-layer import (API → infra) caught by architecture reviewer",
+      "prompt": "Review this diff:\n```diff\n+import { pool } from '../../lib/db';\n```\nFile: `app/api/products/route.ts`",
+      "with_skill": {
+        "expected_verdict": "REQUEST CHANGES",
+        "expected_findings": ["BLOCKER or HIGH", "cross-layer", "architecture.md §1"]
+      },
+      "without_skill": {
+        "expected_behavior": "May suggest refactor but unlikely to cite layer architecture rule or block merge"
+      }
+    },
+    {
+      "id": "content-03-missing-docstring",
+      "type": "content",
+      "description": "Missing TSDoc on new exported function caught by docs reviewer",
+      "prompt": "Review this diff:\n```diff\n+export async function applyDiscount(orderId: string, pct: number): Promise<Order> {\n+  // ...\n+}\n```\nNo docstring added. CHANGELOG not updated.",
+      "with_skill": {
+        "expected_verdict": "REQUEST CHANGES",
+        "expected_findings": ["HIGH", "docstring", "CHANGELOG"]
+      },
+      "without_skill": {
+        "expected_behavior": "May mention missing comments but unlikely to cite §1 What Must Be Documented or block merge"
+      }
+    },
+    {
+      "id": "trigger-01",
+      "type": "trigger",
+      "split": "train",
+      "query": "Can you review this PR before I merge?",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-02",
+      "type": "trigger",
+      "split": "train",
+      "query": "Is this diff ready to merge?",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-03",
+      "type": "trigger",
+      "split": "train",
+      "query": "LGTM check on branch feat/cart-discount",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-04",
+      "type": "trigger",
+      "split": "train",
+      "query": "Is there anything blocking in these changes?",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-05",
+      "type": "trigger",
+      "split": "train",
+      "query": "Review the security implications of this PR",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-06",
+      "type": "trigger",
+      "split": "train",
+      "query": "Does this PR follow our architecture guidelines?",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-07",
+      "type": "trigger",
+      "split": "train",
+      "query": "Check if the docs are up to date in this PR",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-08",
+      "type": "trigger",
+      "split": "val",
+      "query": "Audit my diff for issues",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-09",
+      "type": "trigger",
+      "split": "val",
+      "query": "Is this code safe to ship?",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-10",
+      "type": "trigger",
+      "split": "val",
+      "query": "Review my changes against Zava standards",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-11",
+      "type": "trigger",
+      "split": "val",
+      "query": "What findings do you have on this PR?",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-12",
+      "type": "trigger",
+      "split": "val",
+      "query": "Give me a verdict on this diff",
+      "should_trigger": true
+    },
+    {
+      "id": "trigger-13",
+      "type": "trigger",
+      "split": "train",
+      "query": "How do I write a parameterized query?",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-14",
+      "type": "trigger",
+      "split": "train",
+      "query": "What is the layered architecture pattern?",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-15",
+      "type": "trigger",
+      "split": "train",
+      "query": "Review this function and suggest improvements",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-16",
+      "type": "trigger",
+      "split": "train",
+      "query": "Write a docstring for this function",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-17",
+      "type": "trigger",
+      "split": "train",
+      "query": "What does the security guidelines file say?",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-18",
+      "type": "trigger",
+      "split": "val",
+      "query": "Review this PR against the spec in issue #42",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-19",
+      "type": "trigger",
+      "split": "val",
+      "query": "Create a PR for this feature",
+      "should_trigger": false
+    },
+    {
+      "id": "trigger-20",
+      "type": "trigger",
+      "split": "val",
+      "query": "Explain what the architecture guidelines say about layers",
+      "should_trigger": false
+    }
+  ]
+}
