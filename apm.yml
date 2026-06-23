@@ -41,6 +41,7 @@ dependencies:
     - hackathon-brown-eagle-55/zava-agent-config/plugins/review-kit#v5.0.1
     - hackathon-brown-eagle-55/zava-agent-config/plugins/release-kit#v5.0.1
     - hackathon-brown-eagle-55/zava-agent-config/plugins/operate-kit#v5.0.1
+    - DevExpGbb/genesis#v0.1.0
   mcp: []
 
 includes: auto
